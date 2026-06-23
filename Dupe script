@@ -1,0 +1,178 @@
+-- Nat Hub: Fake Visual Dupe Menu with Visual Item Replication
+local ScreenGui = Instance.new("ScreenGui")
+local MainFrame = Instance.new("Frame")
+local UICorner = Instance.new("UICorner")
+local UIStroke = Instance.new("UIStroke")
+local Title = Instance.new("TextLabel")
+local CloseBtn = Instance.new("TextButton")
+local Footer = Instance.new("TextLabel")
+
+-- Container for Toggle
+local Container = Instance.new("Frame")
+local ContainerCorner = Instance.new("UICorner")
+local FeatureTitle = Instance.new("TextLabel")
+local FeatureDesc = Instance.new("TextLabel")
+local ToggleBtn = Instance.new("TextButton")
+local ToggleCircle = Instance.new("Frame")
+local CircleCorner = Instance.new("UICorner")
+
+-- Properties
+ScreenGui.Parent = game:GetService("CoreGui")
+ScreenGui.Name = "NatHubVisualTest"
+
+MainFrame.Name = "MainFrame"
+MainFrame.Parent = ScreenGui
+MainFrame.BackgroundColor3 = Color3.fromRGB(15, 12, 28)
+MainFrame.Position = UDim2.new(0.35, 0, 0.35, 0)
+MainFrame.Size = UDim2.new(0, 420, 0, 220)
+MainFrame.Active = true
+MainFrame.Draggable = true 
+
+UICorner.CornerRadius = UDim.new(0, 12)
+UICorner.Parent = MainFrame
+
+UIStroke.Thickness = 2
+UIStroke.Color = Color3.fromRGB(120, 50, 220)
+UIStroke.Parent = MainFrame
+
+-- Title
+Title.Name = "Title"
+Title.Parent = MainFrame
+Title.BackgroundTransparency = 1
+Title.Position = UDim2.new(0, 15, 0, 10)
+Title.Size = UDim2.new(0, 200, 0, 30)
+Title.Font = Enum.Font.GothamBold
+Title.Text = "🤖 Nat Hub <Font Color='#A855F7'>Dupe</Font>"
+Title.TextColor3 = Color3.fromRGB(255, 255, 255)
+Title.TextSize = 18
+Title.TextXAlignment = Enum.TextXAlignment.Left
+Title.RichText = true
+
+-- Close Button
+CloseBtn.Name = "CloseBtn"
+CloseBtn.Parent = MainFrame
+CloseBtn.BackgroundTransparency = 1
+CloseBtn.Position = UDim2.new(1, -35, 0, 10)
+CloseBtn.Size = UDim2.new(0, 25, 0, 25)
+CloseBtn.Font = Enum.Font.GothamBold
+CloseBtn.Text = "✕"
+CloseBtn.TextColor3 = Color3.fromRGB(150, 150, 150)
+CloseBtn.TextSize = 16
+
+CloseBtn.MouseButton1Click:Connect(function()
+    ScreenGui:Destroy()
+end)
+
+-- Feature Container
+Container.Name = "Container"
+Container.Parent = MainFrame
+Container.BackgroundColor3 = Color3.fromRGB(25, 20, 45)
+Container.Position = UDim2.new(0, 15, 0, 55)
+Container.Size = UDim2.new(0, 390, 0, 110)
+
+ContainerCorner.CornerRadius = UDim.new(0, 10)
+ContainerCorner.Parent = Container
+
+FeatureTitle.Parent = Container
+FeatureTitle.BackgroundTransparency = 1
+FeatureTitle.Position = UDim2.new(0, 15, 0, 15)
+FeatureTitle.Size = UDim2.new(0, 200, 0, 20)
+FeatureTitle.Font = Enum.Font.GothamBold
+FeatureTitle.Text = "Dupe Bug Script"
+FeatureTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+FeatureTitle.TextSize = 16
+FeatureTitle.TextXAlignment = Enum.TextXAlignment.Left
+
+FeatureDesc.Parent = Container
+FeatureDesc.BackgroundTransparency = 1
+FeatureDesc.Position = UDim2.new(0, 15, 0, 40)
+FeatureDesc.Size = UDim2.new(0, 250, 0, 20)
+FeatureDesc.Font = Enum.Font.Gotham
+FeatureDesc.Text = "🔒 Working Private Server Only (Visual)"
+FeatureDesc.TextColor3 = Color3.fromRGB(150, 140, 180)
+FeatureDesc.TextSize = 13
+FeatureDesc.TextXAlignment = Enum.TextXAlignment.Left
+
+-- Toggle Button
+ToggleBtn.Name = "ToggleBtn"
+ToggleBtn.Parent = Container
+ToggleBtn.BackgroundColor3 = Color3.fromRGB(45, 35, 70)
+ToggleBtn.Position = UDim2.new(1, -75, 0, 35)
+ToggleBtn.Size = UDim2.new(0, 60, 0, 30)
+ToggleBtn.Text = ""
+
+local ToggleBCorner = Instance.new("UICorner")
+ToggleBCorner.CornerRadius = UDim.new(1, 0)
+ToggleBCorner.Parent = ToggleBtn
+
+ToggleCircle.Name = "ToggleCircle"
+ToggleCircle.Parent = ToggleBtn
+ToggleCircle.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+ToggleCircle.Position = UDim2.new(0, 5, 0, 4)
+ToggleCircle.Size = UDim2.new(0, 22, 0, 22)
+
+CircleCorner.CornerRadius = UDim.new(1, 0)
+CircleCorner.Parent = ToggleCircle
+
+-- Footer
+Footer.Name = "Footer"
+Footer.Parent = MainFrame
+Footer.BackgroundTransparency = 1
+Footer.Position = UDim2.new(0, 0, 1, -30)
+Footer.Size = UDim2.new(1, 0, 0, 20)
+Footer.Font = Enum.Font.Gotham
+Footer.Text = "🔮 Made by Nat Hub 🔮"
+Footer.TextColor3 = Color3.fromRGB(120, 110, 150)
+Footer.TextSize = 11
+
+-- Visual Dupe Function
+local function runVisualDupe()
+    local player = game:GetService("Players").LocalPlayer
+    if player and player.Character then
+        -- Qo'ldagi toolni nusxalash simulyatsiyasi (Faqat vizual)
+        local tool = player.Character:FindFirstChildOfClass("Tool")
+        if tool then
+            local fakeTool = tool:Clone()
+            fakeTool.Parent = player.Backpack
+            
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title = "Nat Hub Dupe",
+                Text = "Item muvaffaqiyatli nusxalandi (Visual)!",
+                Duration = 3
+            })
+        else
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title = "Nat Hub",
+                Text = "Xatolik: Qo'lingizga biror item oling!",
+                Duration = 3
+            })
+        end
+    end
+end
+
+-- Toggle Logic
+local toggled = false
+local dupeLoop
+
+ToggleBtn.MouseButton1Click:Connect(function()
+    toggled = not toggled
+    if toggled then
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(120, 50, 220)
+        ToggleCircle:TweenPosition(UDim2.new(0, 33, 0, 4), "Out", "Quad", 0.2, true)
+        
+        -- Har 2 soniyada vizual nusxalashni ishga tushirish
+        dupeLoop = task.spawn(function()
+            while toggled do
+                runVisualDupe()
+                task.wait(2)
+            end
+        end)
+    else
+        ToggleBtn.BackgroundColor3 = Color3.fromRGB(45, 35, 70)
+        ToggleCircle:TweenPosition(UDim2.new(0, 5, 0, 4), "Out", "Quad", 0.2, true)
+        
+        if dupeLoop then
+            task.cancel(dupeLoop)
+        end
+    end
+end)
